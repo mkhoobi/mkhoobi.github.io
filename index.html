@@ -339,7 +339,28 @@
     <section id="contact" class="section container contact">
       <h2 class="section-title">Get in touch</h2>
       <p>I'm always happy to talk about human–AI interaction, clinical AI evaluation, UX studies, and research collaborations.</p>
-      <a class="btn btn-primary" href="mailto:mahta.khoobi@rwth-aachen.de">Contact</a>
+      <!-- Contact form, sent by Web3Forms (free). Replace YOUR_ACCESS_KEY with the key Web3Forms emails you. -->
+      <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="4916df6e-2b48-4d95-9413-2140bdca2ed5">
+        <input type="hidden" name="subject" value="New message from mkhoobi.github.io">
+        <input type="hidden" name="from_name" value="Website contact form">
+        <!-- Spam trap: hidden from people, bots fill it in -->
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+        <div class="form-row">
+          <label for="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="form-row">
+          <label for="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="form-row">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows="5" required></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Send message</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
       <ul class="socials">
         <li><a href="https://www.linkedin.com/in/mahta-khoobi" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://www.researchgate.net/profile/Mahta_Khoobi" target="_blank" rel="noopener">ResearchGate</a></li>
