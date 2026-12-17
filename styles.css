@@ -230,6 +230,21 @@ p { margin: 0 0 1em; }
 /* ---------- Contact ---------- */
 .contact { text-align: center; }
 .contact p { color: var(--muted); max-width: 50ch; margin-left: auto; margin-right: auto; }
+.contact-form { max-width: 560px; margin: 28px auto 0; text-align: left; display: grid; gap: 16px; }
+.form-row { display: grid; gap: 6px; }
+.form-row label { font-weight: 600; font-size: 0.95rem; }
+.contact-form input, .contact-form textarea {
+  font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; width: 100%;
+}
+.contact-form textarea { resize: vertical; min-height: 130px; }
+.contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.contact-form button { justify-self: start; cursor: pointer; font: inherit; font-weight: 600; }
+.contact-form button:disabled { opacity: 0.6; cursor: wait; }
+.contact .form-status { margin: 0; min-height: 1.4em; max-width: none; text-align: left; }
+.form-status.ok { color: #16a34a; }
+.form-status.err { color: #dc2626; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .socials { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 0; margin: 28px 0 0; }
 .socials a { color: var(--muted); text-decoration: none; font-weight: 500; }
 .socials a:hover { color: var(--accent); }
