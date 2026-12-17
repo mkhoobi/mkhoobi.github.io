@@ -79,3 +79,36 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if (e.key === 'Escape' && box.classList.contains('open')) close();
   });
 })();
+
+// Contact form: send without leaving the page
+(function () {
+  var form = document.querySelector('.contact-form');
+  if (!form || !window.fetch) return;
+  var status = form.querySelector('.form-status');
+  var btn = form.querySelector('button[type="submit"]');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (form.botcheck && form.botcheck.checked) return;
+    btn.disabled = true;
+    status.className = 'form-status';
+    status.textContent = 'Sending…';
+    var data = Object.fromEntries(new FormData(form));
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res.success) throw new Error(res.message);
+        status.className = 'form-status ok';
+        status.textContent = 'Thank you! Your message has been sent.';
+        form.reset();
+      })
+      .catch(function () {
+        status.className = 'form-status err';
+        status.textContent = 'Sorry, something went wrong. Please try again or reach me on LinkedIn.';
+      })
+      .finally(function () { btn.disabled = false; });
+  });
+})();
