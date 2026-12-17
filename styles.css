@@ -262,3 +262,11 @@ p { margin: 0 0 1em; }
   border: 0; background: rgb(255 255 255 / 0.15); color: #fff; font-size: 26px; line-height: 1; cursor: pointer;
 }
 .lightbox-close:hover { background: rgb(255 255 255 / 0.3); }
+
+.cover video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 1920px;
+  margin: 0 auto;
+}
